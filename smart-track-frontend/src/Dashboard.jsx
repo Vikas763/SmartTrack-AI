@@ -13,7 +13,7 @@ function Dashboard({ token, onLogout }) {
 
   const fetchTickets = async () => {
     try {
-      const response = await axios.get("http://127.0.0.1:8000/tickets", {
+      const response = await axios.get("http://smarttrack-ai-ycph.onrender.com/tickets", {
         headers: { Authorization: `Bearer ${token}` }
       });
       setTickets(response.data.reverse());
@@ -26,7 +26,7 @@ function Dashboard({ token, onLogout }) {
   const deleteTicket = async (id) => {
     if (!window.confirm("Delete this ticket permanently?")) return;
     try {
-      await axios.delete(`http://127.0.0.1:8000/tickets/${id}`, {
+      await axios.delete(`http://smarttrack-ai-ycph.onrender.com/tickets/${id}`, {
         headers: { Authorization: `Bearer ${token}` } // <--- ADDED THIS
       });
       fetchTickets();
@@ -39,7 +39,7 @@ function Dashboard({ token, onLogout }) {
   const resolveTicket = async (id) => {
     try {
       await axios.patch(
-        `http://127.0.0.1:8000/tickets/${id}/resolve`,
+        `http://smarttrack-ai-ycph.onrender.com/tickets/${id}/resolve`,
         {}, // Empty body
         { headers: { Authorization: `Bearer ${token}` } } // <--- ADDED THIS
       );
@@ -54,7 +54,7 @@ function Dashboard({ token, onLogout }) {
     try {
       // FIX: Added the headers object with the Authorization token
       const response = await axios.post(
-        `http://127.0.0.1:8000/tickets/${id}/solve`, 
+        `http://smarttrack-ai-ycph.onrender.com/tickets/${id}/solve`, 
         {}, // Empty body
         { headers: { Authorization: `Bearer ${token}` } } // <--- THIS WAS MISSING
       );
@@ -75,7 +75,7 @@ function Dashboard({ token, onLogout }) {
     setLoading(true);
     try {
       await axios.post(
-        "http://127.0.0.1:8000/tickets",
+        "http://smarttrack-ai-ycph.onrender.com/tickets",
         { title: title, description: desc },
         { headers: { Authorization: `Bearer ${token}` } }
       );
