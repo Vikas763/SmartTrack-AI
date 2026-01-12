@@ -77,7 +77,7 @@ function App() {
     // Use the Docker/Render URL if deployed, otherwise localhost
     // IMPORTANT: If you are running Docker locally, keep this as localhost for now
     // If you are deploying, change this to your Render URL
-    const BASE_URL = "http://127.0.0.1:8000"; 
+    const BASE_URL = "https://smarttrack-ai-ycph.onrender.com"; 
 
     const endpoint = isLogin ? "/token" : "/users";
     const payload = isLogin 
