@@ -1,0 +1,24 @@
+# Secrets (CRITICAL)
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Database
+postgres_data/
+
+# IDEs
+.vscode/
+.idea/
+# Docker junk
+.docker_data/
+postgres_data/
+# Node/Frontend junk
+node_modules/
+dist/
+.DS_Store
