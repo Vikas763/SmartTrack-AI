@@ -18,7 +18,7 @@ services:
     depends_on:
       - db
     environment:
-      DATABASE_URL: postgresql://vikas:password@db:5432/smart_track
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/s${POSTGRES_DB}
     volumes:
       - ./smart-track-backend:/app   # <--- UPDATED PATH
 

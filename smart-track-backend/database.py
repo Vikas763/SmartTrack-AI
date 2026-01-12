@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 # 2. If it's missing, default to localhost (for when you run without Docker)
 SQLALCHEMY_DATABASE_URL = os.getenv(
     "DATABASE_URL", 
-    "postgresql://vikas:password@localhost/smart_track"
+    "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost/${POSTGRES_DB}"
 )
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
